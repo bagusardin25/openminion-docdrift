@@ -24,13 +24,11 @@ merged and shipped in openminion 0.1.24, and
 [openminion#869](https://github.com/openminion/openminion/pull/869) was merged into `dev`
 for the next release.
 
-[![Watch the DocTwin demo](demo/thumbnail.png)](https://youtu.be/YquM4dqjr7M)
+[![Watch the DocTwin demo](demo/thumbnail.png)](https://youtu.be/3O0QBRLwqxY)
 
-**Demo video (3:22):** <https://youtu.be/YquM4dqjr7M>. Its terminal scenes are cut from a real screen
+**Demo video (3:09):** <https://youtu.be/3O0QBRLwqxY>. Its terminal scenes are cut from a real screen
 recording, [`demo/screen-recording.mp4`](demo/screen-recording.mp4) (2:25, uncut).
-[`demo/README.md`](demo/README.md) says what was edited and what was not. The
-video was recorded before our first complete Portal sync, so its Portal part is
-out of date; see [Cortensor Portal and Gemma4](#cortensor-portal-and-gemma4).
+[`demo/README.md`](demo/README.md) says what was edited and what was not.
 
 ## Results
 
@@ -77,7 +75,7 @@ PRs** (plus empirical measurements on a third issue):
 | Setup and run instructions | [Try it](#try-it) |
 | OpenMinion SDK workflow | [How a sync works](#how-a-sync-works) and [What it uses from OpenMinion](#what-it-uses-from-openminion) |
 | Working example | [Try it](#try-it): a one-section sync, the same run the video records |
-| Demo video, 1 to 5 minutes | <https://youtu.be/YquM4dqjr7M> |
+| Demo video, 1 to 5 minutes | <https://youtu.be/3O0QBRLwqxY> (3:09) |
 | Building Blocks Tested | [BUILDING_BLOCKS.md](BUILDING_BLOCKS.md) |
 | What We Learned | [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md) |
 | Bug reports and fix PRs | [openminion#803](https://github.com/openminion/openminion/issues/803), fixed by [openminion#810](https://github.com/openminion/openminion/pull/810): merged, shipped in 0.1.24. [openminion#804](https://github.com/openminion/openminion/issues/804), part 1 fixed by [openminion#869](https://github.com/openminion/openminion/pull/869): approved and merged into `dev` |
@@ -286,9 +284,7 @@ because a Portal request takes minutes. Every run, with request IDs, is in
 ## Dependencies
 
 - Runtime: [`openminion`](https://pypi.org/project/openminion/) 0.1 and `pydantic`. Tests: `pytest`.
-- A model: any OpenMinion provider preset. The runs here used OpenAI `gpt-4.1-mini`.
-- For the demo video only: ffmpeg (through `imageio-ffmpeg`), Pillow, NumPy, Edge or Chrome, Windows
-  Terminal, and OpenAI text-to-speech for the voice-over.
+- A model: any OpenMinion provider preset. The runs here used OpenAI `gpt-4.1-mini` and Cortensor Portal (`oss-20b`).
 
 ## Repository
 
@@ -300,7 +296,7 @@ translations/    the Indonesian docs DocTwin produced, with ledger and reports
 evidence/        logs and reports from the real runs
 upstream/        the issue texts, PR descriptions, patch and release check we sent to OpenMinion
 scripts/         helpers: the one-sentence demo source, and re-syncing after a rule change
-demo/            the raw screen recording, the thumbnail, and the scripts that build the demo video
+demo/            the uncut screen recording, thumbnail, side-by-side preview, PR screenshots and sync report
 ```
 
 The translations are unofficial. Attribution for the Apache-2.0 originals is in
