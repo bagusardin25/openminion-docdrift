@@ -30,7 +30,7 @@ status jalan yang dapat diperiksa terintegrasi. Klaim otonomi jangka panjang,
 kegigihan provider langsung, dan kegunaan memori/konteks tetap dibatasi bukti selama
 periode alfa.
 
-## Baca Ini Dulu
+## Baca Ini Dulu <a id="read-this-first"></a>
 
 1. Baca [Sekilas](#at-a-glance) untuk mengonfirmasi batas produk saat ini.
 2. Ikuti [Install](#install) dan [Mulai Cepat](#quick-start) untuk satu kali jalan lokal.
@@ -39,7 +39,7 @@ periode alfa.
 4. Baca [Pengembangan](#development) sebelum mengubah runtime.
 5. Gunakan [situs dokumentasi](https://www.openminion.com/docs/) untuk manual lengkap operator dan kontributor.
 
-## Kepercayaan dan Keamanan Merek
+## Kepercayaan dan Keamanan Merek <a id="trust-and-brand-safety"></a>
 
 - GitHub Resmi: <https://github.com/OpenMinion/openminion>
 - Situs web dan dokumentasi resmi: <https://www.openminion.com>
@@ -49,7 +49,7 @@ OpenMinion tidak memiliki token resmi, koin, NFT, airdrop, program staking,
 produk treasury, atau penawaran investasi. Klaim sebaliknya tidak sah
 dan harus diperlakukan sebagai penipuan.
 
-## Sekilas
+## Sekilas <a id="at-a-glance"></a>
 
 | | |
 | --- | --- |
@@ -70,7 +70,7 @@ masih membutuhkan jendela run yang disetujui, akses provider/model, workspace, d
 mencakup permukaan Python dan CLI yang terdokumentasi. Ini tidak mengklaim biner Desktop bertanda tangan,
 layanan cloud yang dikelola, atau sertifikasi otonomi jangka panjang yang selesai.
 
-## Perintah Umum
+## Perintah Umum <a id="common-commands"></a>
 
 ```bash
 openminion config init
@@ -93,7 +93,7 @@ openminion agent logs
 openminion agent inspect --agent-id default --json
 ```
 
-## Instalasi
+## Instalasi <a id="install"></a>
 
 Instal paket saat ini sebagai aplikasi command-line yang terisolasi:
 
@@ -139,7 +139,7 @@ export OPENMINION_HOME="$PWD"
 export OPENMINION_DATA_ROOT="$OPENMINION_HOME/.openminion"
 ```
 
-## Memulai Cepat
+## Memulai Cepat <a id="quick-start"></a>
 
 Untuk sesi nyata yang didukung model, mulai dengan perintah dasar berikut:
 
@@ -286,7 +286,7 @@ Untuk komposisi runtime lanjutan, buat `APIRuntime` langsung dan lewati sebagai 
 Lihat [`examples/starter/quickstart.py`](examples/starter/quickstart.py) untuk contoh lengkap yang dapat dijalankan dan
 [`docs/getting-started.md`](docs/getting-started.md) untuk bootstrap kontributor.
 
-## Apa yang Disediakan OpenMinion
+## Apa yang Disediakan OpenMinion <a id="what-openminion-provides"></a>
 
 - satu model orkestrasi di seluruh CLI, Python, HTTP, dan jalur berbasis daemon
 - abstraksi provider untuk backend model lokal dan hosted
@@ -296,7 +296,7 @@ Lihat [`examples/starter/quickstart.py`](examples/starter/quickstart.py) untuk c
 - diagnostik, status, log, inspeksi, dan jejak yang siap OpenTelemetry
 - permukaan ekstensi untuk alat, provider, keterampilan, memori, dan integrasi
 
-## Apa yang Tidak Disediakan oleh OpenMinion
+## Apa yang Tidak Disediakan oleh OpenMinion <a id="what-openminion-does-not-provide"></a>
 
 - otonomi “selesaikan tugas kompleks apa pun dan tinggalkan” yang selesai
 - plane kontrol yang dihosting atau layanan agent cloud yang dikelola
@@ -321,7 +321,7 @@ Paket root mengekspor facade Python yang didukung: `APIRuntime`, `Agent`, `Agent
 `Agent.run_stream()` adalah API kenyamanan callback-progress sinkron.
 Untuk streaming iterator bertipe, pembatalan, atau resolusi persetujuan yang disiarkan, gunakan `APIRuntime.submit_turn()` dan kontrak lanjutan yang diekspor dari `openminion.api`. Lihat [`examples/sdk/`](examples/sdk/) untuk kedua alur tersebut.
 
-## Peta Repositori
+## Peta Repositori <a id="repository-map"></a>
 
 ```text
 src/openminion/
@@ -339,7 +339,7 @@ tests/         Package and integration proof
 
 Untuk detail per pemilik, baca [`docs/source-tree-owner-map.md`](docs/source-tree-owner-map.md).
 
-## Pengembangan
+## Pengembangan <a id="development"></a>
 
 Sebelum berkontribusi, baca [CONTRIBUTING.md](CONTRIBUTING.md) dan [CODE_QUALITY.md](CODE_QUALITY.md).
 
@@ -351,7 +351,7 @@ make lint
 
 Gunakan pengujian terfokus selama iterasi. Jalankan `make lint` sebelum persetujuan fitur; simpan `make check` untuk penyapuan integrasi yang lebih luas secara sengaja.
 
-## Dokumentasi dan Rilis
+## Dokumentasi dan Rilis <a id="docs-and-release"></a>
 
 - [`docs/README.md`](docs/README.md): peta dokumentasi paket
 - [`docs/runtime-surfaces.md`](docs/runtime-surfaces.md): runtime dan library yang didukung
@@ -364,7 +364,7 @@ Gunakan pengujian terfokus selama iterasi. Jalankan `make lint` sebelum persetuj
 
 Biaya model-provider, layanan hosted, dan infrastruktur pihak ketiga terpisah dari runtime berlisensi Apache-2.0. Tinjau ketentuan dan biaya provider sebelum mengaktifkan backend berbayar.
 
-## Lisensi dan Batasan Penggunaan Merek
+## Lisensi dan Batasan Penggunaan Merek <a id="license-and-brand-use-boundary"></a>
 
 - Lisensi kode sumber: Apache-2.0
 - Lisensi merek/merk dagang: tidak ada

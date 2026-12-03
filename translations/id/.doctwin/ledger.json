@@ -1,10 +1,10 @@
 {
   "lang": "id",
   "source_ref": "openminion-v0.1.23 @ 695ba66",
-  "saved": "2026-11-19T08:07:09+00:00",
+  "saved": "2026-12-03T13:06:49+00:00",
   "files": {
     "README.md": {
-      "written_digest": "4eb29169fb81",
+      "written_digest": "afe0397aa0fe",
       "sections": {
         "_preamble#1": {
           "source_digest": "ba953b3bfee9",
@@ -107,7 +107,7 @@
       }
     },
     "docs/configuration-compatibility.md": {
-      "written_digest": "f9c5b526d9bd",
+      "written_digest": "4b9ac93ff302",
       "sections": {
         "configuration-compatibility-notes#1": {
           "source_digest": "9c4a35456e0c",
@@ -147,7 +147,7 @@
       }
     },
     "docs/getting-started.md": {
-      "written_digest": "b5db44d83d4c",
+      "written_digest": "b947f8abae8a",
       "sections": {
         "openminion-getting-started#1": {
           "source_digest": "7ba55a2c2c9b",
@@ -229,7 +229,7 @@
       }
     },
     "docs/provider-capabilities.md": {
-      "written_digest": "1674c5b53ad5",
+      "written_digest": "bed27265b6d0",
       "sections": {
         "provider-capabilities#1": {
           "source_digest": "d99750c99201",
@@ -269,7 +269,7 @@
       }
     },
     "docs/runtime-surfaces.md": {
-      "written_digest": "c7ae1db9e7d2",
+      "written_digest": "0c1c9514f08e",
       "sections": {
         "openminion-runtime-surfaces#1": {
           "source_digest": "8adbd5327377",
@@ -344,7 +344,7 @@
       }
     },
     "docs/turn-budgets.md": {
-      "written_digest": "9914cbac4e5a",
+      "written_digest": "b0eb5cdb7a0d",
       "sections": {
         "understanding-turn-budgets-and-token-cost#1": {
           "source_digest": "28adab41b268",
@@ -391,7 +391,7 @@
       }
     },
     "examples/sdk/README.md": {
-      "written_digest": "9882ccf48c72",
+      "written_digest": "ede286bb7263",
       "sections": {
         "python-sdk-examples#1": {
           "source_digest": "4c4489e4c35e",

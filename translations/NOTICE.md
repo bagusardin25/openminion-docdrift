@@ -8,7 +8,12 @@ English originals are authoritative.
 
 We changed the originals by translating the prose into Bahasa Indonesia. Code
 blocks, inline code, links, commands and quoted program output
-are kept byte-for-byte identical to the source.
+are kept byte-for-byte identical to the source, and translated headings keep
+their original GitHub anchor IDs so links inside the translated set resolve.
+Only the 7 core documentation files are translated here, so relative links to
+other files in the upstream OpenMinion repository (such as
+`API_COMPATIBILITY.md` or `CONTRIBUTING.md`) intentionally keep their source
+paths.
 
 The original documentation is distributed under the Apache License, Version 2.0
 (<http://www.apache.org/licenses/LICENSE-2.0>). The OpenMinion NOTICE file is

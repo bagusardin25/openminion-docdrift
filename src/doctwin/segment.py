@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 PLACEHOLDER = re.compile(r"⟦[A-Z]+\d+⟧")
+EXPLICIT_ANCHOR = re.compile(r"""<a\s+(?:id|name)=["']""", re.IGNORECASE)
 
 # Order matters: code first, so a URL inside inline code stays part of the code.
 # Inline code may wrap onto the next line (but never across a blank line).
@@ -46,6 +47,58 @@ def _slug(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)  # drop inline HTML such as anchors
     text = re.sub(r"[`*_\[\]()<>]", "", text.lower())
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-") or "section"
+
+
+def github_slug(heading_text: str) -> str:
+    """Match GitHub Flavored Markdown's heading anchor slug (without duplicate suffix)."""
+
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", heading_text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = text.replace("`", "").replace("*", "")
+    text = re.sub(r"[^\w\s-]", "", text.strip().lower())
+    return text.replace(" ", "-")
+
+
+def preserve_heading_anchors(sections: list[Section], texts: list[str]) -> list[str]:
+    """Attach `<a id="..."></a>` when a translated heading's GitHub slug changed.
+
+    Preserves both same-file (`#quick-start`) and cross-file
+    (`docs/getting-started.md#persistent-action-policy-defaults`) links after
+    headings are translated, without modifying the ledger's stored section text.
+    """
+
+    seen: dict[str, int] = {}
+    tr_seen: dict[str, int] = {}
+    out: list[str] = []
+    for section, text in zip(sections, texts):
+        src_match = HEADING.match(section.heading) if section.heading else None
+        if not src_match:
+            out.append(text)
+            continue
+        base = github_slug(src_match.group(2))
+        if not base:
+            out.append(text)
+            continue
+        count = seen.get(base, 0)
+        seen[base] = count + 1
+        src_slug = base if count == 0 else f"{base}-{count}"
+
+        first, sep, rest = text.partition("\n")
+        tr_match = HEADING.match(first.rstrip("\r"))
+        if not tr_match:
+            out.append(text)
+            continue
+        tr_base = github_slug(tr_match.group(2))
+        tr_count = tr_seen.get(tr_base, 0)
+        tr_seen[tr_base] = tr_count + 1
+        tr_slug = tr_base if tr_count == 0 else f"{tr_base}-{tr_count}"
+        if EXPLICIT_ANCHOR.search(first) or tr_slug == src_slug:
+            out.append(text)
+            continue
+        cr = "\r" if first.endswith("\r") else ""
+        head = first.rstrip("\r").rstrip()
+        out.append(f'{head} <a id="{src_slug}"></a>{cr}{sep}{rest}')
+    return out
 
 
 def split_sections(markdown: str) -> list[Section]:
