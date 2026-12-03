@@ -1,6 +1,6 @@
 # Demo video
 
-- **YouTube video (3:09, 1080p):** <https://youtu.be/3O0QBRLwqxY>
+- **YouTube video (3:09, 1080p):** <https://youtu.be/CI6pqKDc7G4>
 - [`screen-recording.mp4`](screen-recording.mp4) — the real, uncut 2:25 terminal session that the terminal scenes are cut from.
 - [`logs/sync-report.md`](logs/sync-report.md) — DocTwin's own report from that recorded run.
 - [`thumbnail.png`](thumbnail.png) — YouTube thumbnail.
