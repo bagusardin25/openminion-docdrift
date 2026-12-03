@@ -18,7 +18,7 @@ from docdrift.agents import AgentSettings, RunLog
 from . import agents, gates
 from .glossary import Glossary
 from .ledger import Ledger, SectionState, sha
-from .segment import PLACEHOLDER, Protected, Section, protect, split_sections
+from .segment import PLACEHOLDER, Protected, Section, preserve_heading_anchors, protect, split_sections
 
 DEFAULT_FILES = (
     "README.md",
@@ -221,7 +221,7 @@ def sync(
         for s in sections:
             state = ledger.section(file, s.key)
             assembled.append(state.text if state and state.source_digest == s.digest else s.text)
-        text = "".join(assembled)
+        text = "".join(preserve_heading_anchors(sections, assembled))
         identical = _code_blocks(text) == _code_blocks(markdown)
         if dry_run:
             status = "dry_run"

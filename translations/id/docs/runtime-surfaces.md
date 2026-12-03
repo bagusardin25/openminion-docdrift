@@ -5,9 +5,9 @@ Terakhir diperbarui: 2026-10-06
 
 Tujuan: memberikan kepada pengembang satu peta paket lokal dari permukaan publik `openminion` dan kapan harus menggunakan masing-masing.
 
-## Permukaan utama
+## Permukaan utama <a id="primary-surfaces"></a>
 
-### 1. CLI Interaktif
+### 1. CLI Interaktif <a id="1-interactive-cli"></a>
 
 Penggunaan:
 
@@ -28,7 +28,7 @@ Catatan:
 4. startup membuat sesi baru kecuali jika `--session <id>` disediakan,
 5. `openminion room` membuat dan mengelola sesi ruang agen-manusia lokal; gunakan ID ruang yang dikembalikan dengan `--session` untuk memasuki ruang tersebut di CLI interaktif.
 
-### 2. API library Python
+### 2. API library Python <a id="2-python-library-api"></a>
 
 Gunakan:
 
@@ -116,7 +116,7 @@ if first.metadata.get("respond_kind") == "policy_confirmation_prompt":
 Simbol akar yang diekspor stabil dicatat di `API_COMPATIBILITY.md`.
 Tipe siklus hidup giliran lanjutan diekspor dari `openminion.api`, bukan ditambahkan ke paket akar.
 
-### 3. Permukaan runtime/API server
+### 3. Permukaan runtime/API server <a id="3-api-runtime--server-surface"></a>
 
 Penggunaan:
 
@@ -129,7 +129,7 @@ Terbaik untuk:
 2. adaptasi permintaan/response,
 3. komposisi runtime yang harus tetap berada di luar CLI interaktif.
 
-### 4. CLI operator pendamping
+### 4. CLI operator pendamping <a id="4-companion-operator-clis"></a>
 
 Gunakan saat Anda memerlukan kontrol subsistem yang lebih sempit:
 
@@ -160,7 +160,7 @@ Terbaik untuk:
 2. inspeksi subsistem,
 3. alur pemeliharaan lokal yang eksplisit.
 
-### 5. Inspeksi grafik visual
+### 5. Inspeksi grafik visual <a id="5-visual-graph-inspection"></a>
 
 Gunakan:
 
@@ -190,13 +190,13 @@ Catatan:
 9. viewer second-brain yang disajikan dapat melakukan streaming patch langsung GraphFakos `snapshot_reset` melalui aliran peristiwa lokal `/api/live` ketika memori Sophiagraph berubah; probe HTML statis dan JSON menyegarkan dengan menjalankan ulang perintah viewer yang sama,
 10. lihat `docs/graph-viewer.md` dan `examples/graph-viewer/` untuk envelope provider third-brain yang dapat disalin.
 
-### 6. ACP dan MCP yang dipublikasikan
+### 6. ACP dan MCP yang dipublikasikan <a id="6-acp-and-published-mcp"></a>
 
 Gunakan `openminion acp` untuk koneksi lokal Agent Client Protocol. ACP mengirim teks asisten serta pembaruan siklus hidup panggilan alat (`in_progress`, `completed`, atau `failed`). Argumen alat dan keluaran alat tidak disalin ke dalam pembaruan kemajuan tersebut; persetujuan berlanjut melalui permintaan izin ACP.
 
 Saat `runtime.mcp_publish` diaktifkan, `openminion mcp serve` mempublikasikan alat runtime yang diizinkan melalui MCP. Alat yang dipublikasikan menyatakan skema input dan output. Panggilan yang berhasil mengembalikan objek JSON yang sama sebagai blok konten teks dan sebagai `structuredContent`; keluaran yang tidak sesuai skema yang dinyatakan dikembalikan sebagai kesalahan alat MCP.
 
-## Contoh permukaan
+## Contoh permukaan <a id="example-surfaces"></a>
 
 Pohon `examples/` milik paket merupakan bagian dari permukaan pengajaran publik:
 
@@ -212,7 +212,7 @@ Pohon `examples/` milik paket merupakan bagian dari permukaan pengajaran publik:
 
 Impor akar `openminion` dan `openminion.api` yang digunakan oleh contoh-contoh ini adalah permukaan paket publik. Contoh ekstensi mencerminkan output scaffold saat ini; impor dalam yang lebih sempit mereka dipertahankan sebagai kontrak pengajaran untuk lini sebelum versi 1.0, bukan janji stabilitas untuk sisa pohon paket mereka.
 
-## Tidak sepenuhnya publik
+## Tidak sepenuhnya publik <a id="not-blanket-public"></a>
 
 Dapat diimpor tidak otomatis berarti API publik yang stabil.
 

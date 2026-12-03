@@ -7,6 +7,7 @@ the check on the public surface a reader of the docs would actually use.
 
 from __future__ import annotations
 
+import atexit
 import os
 import re
 import shlex
@@ -54,6 +55,7 @@ def openminion_executable() -> str:
 
 
 _SANDBOX_HOME = tempfile.mkdtemp(prefix="docdrift-help-")
+atexit.register(shutil.rmtree, _SANDBOX_HOME, ignore_errors=True)
 _HELP_POOL = ThreadPoolExecutor(max_workers=8)
 _HELP_FUTURES: dict[tuple[str, ...], Future] = {}
 _HELP_LOCK = threading.Lock()

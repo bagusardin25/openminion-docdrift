@@ -1,4 +1,4 @@
-# Contoh SDK Python
+# Contoh SDK Python <a id="python-sdk-examples"></a>
 
 Program-program ini adalah referensi yang dapat disalin untuk API Python publik OpenMinion.
 Mereka mengharapkan provider model yang telah dikonfigurasi kecuali contoh menyatakan sebaliknya.
@@ -22,7 +22,7 @@ Jalankan contoh dari akar repositori:
 python examples/sdk/tool_agent.py
 ```
 
-## Peta contoh
+## Peta contoh <a id="example-map"></a>
 
 | Berkas | Gunakan untuk |
 | --- | --- |
@@ -40,7 +40,7 @@ Gunakan `python <file> --help` untuk melihat opsi setiap program. Perintah penyi
 
 Contoh output terstruktur meminta provider untuk JSON yang tepat. OpenMinion juga menjaga perilaku `0.1.x` terbatas yang menerima satu objek JSON yang valid secara skema yang dibungkus dalam prosa provider.
 
-## Persetujuan penyerahan
+## Persetujuan penyerahan <a id="handoff-approval"></a>
 
 `delegation.py --mode handoff` mengekspos researcher sebagai alat `transfer_to_researcher`. Sebuah `Handoff` menyatakan tidak ada metadata risiko, sehingga kebijakan menempatkannya pada default ketidakpastian kebalikan dan menjeda untuk konfirmasi sebelum target dijalankan.
 

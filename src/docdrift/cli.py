@@ -1,6 +1,6 @@
 """DocDrift command line.
 
-    docdrift init               configure the Gemini agent profile (reads .env)
+    docdrift init               configure an OpenMinion agent profile (reads .env)
     docdrift fetch              clone the OpenMinion docs that match the installed version
     docdrift scan               deterministic snippet + env checks, no model
     docdrift run                scan, then agent triage, claim checks, review, report

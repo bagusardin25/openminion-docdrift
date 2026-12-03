@@ -129,13 +129,12 @@ def write_report(report_dir: Path, data: dict) -> tuple[Path, Path]:
     return md, js
 
 
-LANG_LABELS = {"id": "Bahasa Indonesia", "es": "Español", "pt": "Português", "vi": "Tiếng Việt", "zh": "简体中文"}
+LANG_LABELS = {"id": "Bahasa Indonesia", "es": "Español", "pt": "Português", "vi": "Tiếng Việt"}
 
 # The page body is written as a fragment (title, style, markup, script) so the
 # same text can be published as an artifact as-is; preview.html wraps it in a
 # minimal document for opening locally.
 FRAGMENT = """<title>DocTwin __LANGLABEL__</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -173,14 +172,14 @@ summary .path{font-family:var(--font-mono);font-size:14px;font-weight:500}
 .cols,.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .cols{border-top:1px solid var(--rule);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .cols span{padding:8px 16px}.cols span+span{border-left:1px solid var(--rule)}
-.row{border-top:1px solid var(--rule)}.row>div{min-width:0;padding:6px 16px 10px;overflow-wrap:anywhere}
+.row{border-top:1px solid var(--rule)}.row>div{min-width:0;padding:6px 16px 10px;overflow-wrap:break-word}
 .row>div+div{border-left:3px solid var(--state,var(--rule))}
 .row .chip{margin:8px 0 2px}
 .md h1,.md h2,.md h3,.md h4{line-height:1.25;margin:.8em 0 .4em}.md h1{font-size:22px}.md h2{font-size:19px}.md h3{font-size:16px}
 .md p,.md li{max-width:68ch}.md a{color:var(--accent)}
 .md code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:5px}
 .md pre{background:var(--code-bg);padding:10px 12px;border-radius:8px;overflow-x:auto}.md pre code{padding:0;background:none}
-.md table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}.md td,.md th{border:1px solid var(--rule);padding:4px 8px;text-align:left}
+.md table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;font-size:14px}.md td,.md th{border:1px solid var(--rule);padding:6px 10px;text-align:left;overflow-wrap:normal;word-break:normal;vertical-align:top}.md th,.md td code{white-space:nowrap}
 .md img{max-width:100%;height:auto}
 @media (max-width:760px){.cols{display:none}.row{grid-template-columns:minmax(0,1fr)}.row>div+div{border-left:0;border-top:1px dashed var(--rule)}
   .row>div:first-child::before{content:"English";display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:8px}}
@@ -196,7 +195,7 @@ summary .path{font-family:var(--font-mono);font-size:14px;font-weight:500}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
-document.querySelectorAll('[data-md]').forEach(function(el){try{el.innerHTML=marked.parse(el.textContent)}catch(e){}});
+document.querySelectorAll('[data-md]').forEach(function(el){try{if(window.marked){el.innerHTML=marked.parse(el.textContent)}else{el.style.whiteSpace='pre-wrap'}}catch(e){el.style.whiteSpace='pre-wrap'}});
 </script>"""
 
 STANDALONE = """<!doctype html>

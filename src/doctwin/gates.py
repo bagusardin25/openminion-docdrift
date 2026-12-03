@@ -45,6 +45,9 @@ def check(source: Protected, translated: str, glossary: Glossary | None = None) 
     lost = sorted((src_numbers - out_numbers).elements())
     if lost:
         errors.append(f"numbers missing from translation: {', '.join(lost)}")
+    extra = sorted((out_numbers - src_numbers).elements())
+    if extra:
+        errors.append(f"unexpected numbers added to translation: {', '.join(extra)}")
 
     src_rows = [l for l in source.text.splitlines() if l.lstrip().startswith("|")]
     out_rows = [l for l in translated.splitlines() if l.lstrip().startswith("|")]
@@ -72,6 +75,6 @@ def check(source: Protected, translated: str, glossary: Glossary | None = None) 
     if glossary:
         for term, entry in glossary.terms_in(source.text).items():
             target = entry["target"]
-            if target.lower() not in translated.lower():
+            if not re.search(rf"\b{re.escape(target)}(?:s|es|nya)?\b", translated, re.IGNORECASE):
                 errors.append(f"glossary: '{term}' must be rendered as '{target}'")
     return errors

@@ -1,8 +1,8 @@
-# Memahami anggaran putaran dan biaya token
+# Memahami anggaran putaran dan biaya token <a id="understanding-turn-budgets-and-token-cost"></a>
 
 Mulailah dengan pengaturan default yang ada dan alasan penghentian putaran yang sebenarnya. Daftar singkat alat, batas eksekusi, target paket-konteks dan batas keluaran provider mengendalikan pekerjaan yang berbeda. Meningkatkan salah satu tidak memperbaiki kehabisan batas yang lain.
 
-## Apa yang dikendalikan oleh default
+## Apa yang dikendalikan oleh default <a id="what-the-defaults-control"></a>
 
 | Pengaturan atau pemilik | Default | Makna |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Jangan menghapus persyaratan persetujuan atau memperpanjang giliran secara otoma
 
 Target konteks keputusan adalah `2,200` token untuk giliran 1 hingga 5, `2,800` untuk giliran 6 hingga 10 dan `3,200` setelah giliran 10. Dua giliran pertama mempertahankan ember giliran terakhir yang lebih kecil karena sedikit riwayat yang harus disertakan, tetapi tidak lagi menggunakan target keseluruhan yang lebih kecil. Permintaan penilai dan validasi mempertahankan target token `3,000` mereka sendiri. Ini adalah target paket konteks, bukan batas output provider atau ukuran permintaan lengkap.
 
-## Ukuran katalog bukan ukuran permintaan
+## Ukuran katalog bukan ukuran permintaan <a id="catalog-size-is-not-request-size"></a>
 
 Jalur entri biasa menawarkan skema kontrol dan `tool.request`. Model meminta nama alat tepat, dan loop adaptif menampilkan skema mereka. Alat lain yang tersedia tetap dapat ditemukan melalui direktori alat yang ada. Oleh karena itu, katalog terkonfigurasi dengan banyak alat tidak berarti setiap permintaan model memuat setiap skema penuh.
 
@@ -26,7 +26,7 @@ Jika `tool.request` tidak diizinkan atau jalur eksekusi lain dipilih, eksposur b
 
 Laporan token paket-konteks adalah perkiraan untuk paket, bukan permintaan lengkap provider. Prompt, skema, dan transkrip alat dapat menambah token kemudian. Konteks yang diperlukan yang dipasang dapat membuat paket melebihi targetnya; periksa penggunaan `over_budget`, penggunaan ember, dan keputusan pemangkasan daripada menginterpretasikan target sebagai batas keras pada permintaan wire. Waktu pembangunan ulang lokal, byte permintaan berulang dan token tak ter-cache yang ditagih oleh provider adalah pengukuran terpisah.
 
-## Ekstraksi fakta otomatis
+## Ekstraksi fakta otomatis <a id="automatic-fact-extraction"></a>
 
 Ekstraksi fakta otomatis diaktifkan secara default. Saat dijalankan, giliran melakukan satu pemanggilan model terstruktur tambahan sebelum pesan pengguna diinterpretasikan. Pemanggilan tersebut meminta fakta kandidat, preferensi pengguna, dan tugas yang secara eksplisit dinyatakan oleh pengguna. Hasilnya disimpan sebagai kandidat memori; ini bukan bagian dari balasan.
 
@@ -66,7 +66,7 @@ Ekstraksi tidak dijalankan ketika:
 
 Ekstraksi yang gagal mengeluarkan `brain.auto_fact_extraction.skipped` dengan alasan `extraction_failed`, dan giliran terus berlanjut. Peristiwa `started`, `completed` dan `skipped` dari `brain.auto_fact_extraction` menunjukkan apa yang terjadi pada giliran tertentu. Saat mengukur jumlah permintaan atau biaya, hitung pemanggilan ini secara terpisah, atau bandingkan dengan `enabled` yang diatur ke `false` sebagai satu pengaturan yang diubah.
 
-## Memilih perubahan berdasarkan bukti
+## Memilih perubahan berdasarkan bukti <a id="choose-a-change-from-evidence"></a>
 
 Gunakan tugas representatif dengan batas dan catat:
 
@@ -79,7 +79,7 @@ Bandingkan satu pengaturan pada satu waktu dalam sesi terisolasi yang setara. Pe
 
 Naikkan hanya batas yang habis ketika beban kerja yang valid menunjukkan bahwa batas tersebut terlalu kecil. Jika penyesuaian paket diterapkan dua kali, perbaiki pemilik tersebut daripada memperbesar defaultnya. Jika total yang ditampilkan tidak sesuai dengan jejak permintaan, selesaikan ketidaksesuaian akuntansi sebelum menggunakan mereka untuk menyetel default.
 
-## Penilaian pemelihara untuk masalah #497
+## Penilaian pemelihara untuk masalah #497 <a id="maintainer-assessment-for-issue-497"></a>
 
 Pengukuran pada 29 Oktober 2026 di `bffd935d5` menggunakan profil resmi MiniMax-M2.7
 dengan pemikiran minimal, status lokal baru, dan perlengkapan cari/baca/rangkum.

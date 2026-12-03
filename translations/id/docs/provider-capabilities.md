@@ -1,8 +1,8 @@
-# Kapabilitas Provider
+# Kapabilitas Provider <a id="provider-capabilities"></a>
 
 Profil provider OpenMinion menyatakan fitur-fitur yang mereka dukung. Permintaan runtime dapat membutuhkan fitur-fitur tersebut sebelum panggilan provider dimulai, yang menjaga perutean tetap deterministik dan menghindari pengujian provider dengan permintaan yang tidak didukung.
 
-## Fakta Profil
+## Fakta Profil <a id="profile-facts"></a>
 
 Sebuah profil dapat menyatakan kapabilitas transport berikut:
 
@@ -29,7 +29,7 @@ profiles:
       output_per_1k: 0.002
 ```
 
-## Persyaratan Permintaan
+## Persyaratan Permintaan <a id="request-requirements"></a>
 
 `RuntimeLLMRequest.required_capabilities` menerima nama kapabilitas secara eksplisit:
 
@@ -46,7 +46,7 @@ Permintaan output terstruktur secara otomatis membutuhkan `json`. Profil yang ti
 
 Runtime tidak melakukan inferensi kapabilitas dari nama provider, nama model, respons, atau panggilan yang gagal. Perbarui konfigurasi profil saat fakta provider berubah.
 
-## Memeriksa Matriks
+## Memeriksa Matriks <a id="inspecting-the-matrix"></a>
 
 Pemanggil library dapat membangun matriks yang dapat direproduksi dari katalog yang dimuat:
 
@@ -59,7 +59,7 @@ for row in provider_capability_matrix(catalog):
 
 Matriks ini menggambarkan fakta konfigurasi. Sertifikasi provider tetap merupakan latihan terpisah yang membuktikan akses endpoint dan perilaku dengan bukti langsung.
 
-## Penggunaan Kembali Koneksi HTTP
+## Penggunaan Kembali Koneksi HTTP <a id="http-connection-reuse"></a>
 
 OpenMinion menggunakan kembali koneksi HTTP provider secara default untuk OpenAI, OpenRouter, Anthropic, Cerebras, Groq, Ollama, dan Cortensor. Penggunaan kembali dimiliki oleh setiap instansi provider dan tidak mengubah perutean, pengulangan, prompt, atau parsing respons.
 

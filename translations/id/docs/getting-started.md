@@ -1,11 +1,11 @@
-# Mulai dengan OpenMinion
+# Mulai dengan OpenMinion <a id="openminion-getting-started"></a>
 
 Status: aktif
 Terakhir diperbarui: 2026-09-06
 
 Tujuan: memberikan kontributor dan penulis otomatisasi ringkasan bootstrap dan eksekusi lokal paket untuk pekerjaan di dalam repositori `openminion`.
 
-## Bootstrap cepat
+## Bootstrap cepat <a id="fast-bootstrap"></a>
 
 ```bash
 python3.11 -m venv .venv
@@ -31,7 +31,7 @@ export OPENMINION_HOME=.
 export OPENMINION_DATA_ROOT="$OPENMINION_HOME/.openminion"
 ```
 
-## Peluncuran pertama
+## Peluncuran pertama <a id="first-run"></a>
 
 Untuk instalasi paket publik, lebih baik gunakan instalasi baris perintah terisolasi:
 
@@ -70,7 +70,7 @@ openminion --dir "$PWD" --add-dir ../shared
 
 Di dalam Focus, `/permissions` membuka empat postur sesi. Baca-saja hanya mengizinkan alat baca-saja yang terdaftar dan masih memblokir `exec.run`. Permintaan Ask memerlukan persetujuan untuk efek non-baca. Workspace otomatis melewati permintaan biasa hanya untuk `file.write` dan `file.edit` di dalam workspace yang diizinkan. Akses penuh melewati permintaan biasa setelah konfirmasi, tetapi aturan blok/tanya yang dikonfigurasi, penolakan yang dipilih, jalur workspace, pengaktifan host-execution, otorisasi finansial, perdagangan, blockchain, operasi yang tepat, dan konfirmasi `project.start` masih berlaku. Kontrol ini adalah kebijakan aplikasi, bukan sandbox sistem operasi. Gunakan `/permissions grants` dan `/permissions revoke <grant-id>` untuk memeriksa atau menghapus hak akses sesi aktif.
 
-### Default kebijakan aksi persisten
+### Default kebijakan aksi persisten <a id="persistent-action-policy-defaults"></a>
 
 `action_policy` tingkat atas adalah default untuk setiap agent tanpa kebijakan sendiri. Pertahankan perilaku berdasar kebijakan normal dengan:
 
@@ -115,7 +115,7 @@ Untuk penggunaan interaktif, buka `/permissions`, pilih **Akses penuh**, dan kem
 
 Kontrol ini tidak mengekspos alat yang hilang, mengaktifkan host execution, memperluas root workspace, menggantikan blok eksplisit, atau menggantikan otorisasi satu kali tepat untuk aksi finansial, perdagangan, blockchain, dan operasi.
 
-### Mulai ruang lokal human-plus-agents
+### Mulai ruang lokal human-plus-agents <a id="start-a-local-human-plus-agents-room"></a>
 
 Gunakan flag root eksplisit agar ruang dan telemetrinya tetap di bawah satu direktori runtime yang dipilih. Ganti `writer` dan `reviewer` dengan ID agent dari konfigurasi Anda:
 
@@ -273,7 +273,7 @@ openminion setup \
 
 Endpoint kustom menggunakan `custom-openai-compatible` atau `custom-anthropic-compatible`; keduanya memerlukan format API yang eksplisit, URL dasar, dan ID model.
 
-## Akses perintah per-agent
+## Akses perintah per-agent <a id="per-agent-command-access"></a>
 
 Eksekusi host tanpa sandbox tetap dinonaktifkan secara default. Profil agent lokal terpercaya dapat mengizinkan eksekusi tertentu dan memilih untuk menggunakan eksekusi host tanpa mengubah profil lain:
 
@@ -296,7 +296,7 @@ Jika tidak ada sandbox perintah yang dikonfigurasi, `exec.run` mengembalikan
 `SANDBOX_UNAVAILABLE` dan merekomendasikan alat file terstruktur, sandbox yang dikonfigurasi, atau memulai ulang dengan `--allow-unsandboxed-exec`. Flag ini menjalankan perintah dengan izin OS dari proses OpenMinion; perintah tidak dibatasi pada workspace atau direktori tambahan. Akses penuh tidak mengaktifkan eksekusi host.
 Sandbox lokal asli dan kesetaraan perintah tanpa persetujuan masih menjadi pekerjaan masa depan.
 
-## Baca terlebih dahulu
+## Baca terlebih dahulu <a id="read-first"></a>
 
 Sebelum melakukan perubahan kode yang substansial, baca:
 
@@ -305,7 +305,7 @@ Sebelum melakukan perubahan kode yang substansial, baca:
 3. [`source-tree-owner-map.md`](source-tree-owner-map.md)
 4. [`runtime-surfaces.md`](runtime-surfaces.md)
 
-## Siklus eksekusi normal
+## Siklus eksekusi normal <a id="normal-execution-loop"></a>
 
 1. Pilih satu perubahan fokus.
 2. Terapkan kode dan dokumentasi bersama ketika permukaan publik berubah.
@@ -314,7 +314,7 @@ Sebelum melakukan perubahan kode yang substansial, baca:
 5. Jalankan `make lint` sebelum menandai pekerjaan siap.
 6. Catat perintah validasi dalam deskripsi PR.
 
-## Bentuk pull request
+## Bentuk pull request <a id="pull-request-shape"></a>
 
 Bentuk PR yang disukai:
 
@@ -334,7 +334,7 @@ Validasi
 - `make lint`
 - `python -m pytest -q tests/<target>`
 
-## Bentuk pesan commit
+## Bentuk pesan commit <a id="commit-message-shape"></a>
 
 Gunakan pesan commit dalam bentuk:
 
@@ -362,7 +362,7 @@ Panduan:
    `test`, `refactor`, atau `build` lebih akurat,
 6. jangan gunakan singkatan lokal atau label perencanaan sebagai tipe commit biasa.
 
-## Pengingat batas
+## Pengingat batas <a id="boundary-reminder"></a>
 
 1. `README.md` adalah kontrak paket dan permukaan instalasi.
 2. `API_COMPATIBILITY.md` adalah janji impor/ekspor publik.

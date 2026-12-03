@@ -1,4 +1,4 @@
-# Catatan kompatibilitas konfigurasi
+# Catatan kompatibilitas konfigurasi <a id="configuration-compatibility-notes"></a>
 
 Status: pratinjau publik
 
@@ -20,7 +20,7 @@ Kunci tingkat atas di bawah `self_improvement` dalam konfigurasi yang disimpan.
 - **Catatan historis:** kunci ini memilih catatan berdasarkan tumpang tindih token sebelum pemilih tumpang tindih leksikal dihapus di bawah SIRH-03. Ini tidak mengaktifkan kembali perilaku tersebut, dan pencocokan saat ini bersifat struktural: status aktif, kepemilikan agent, dan tag `tool:*` / `error:*`.
 - **Panduan operator:** biarkan tidak diatur. Mengaturnya tidak dapat mengembalikan pencocokan leksikal, dan tidak ada jalur pemilihan catatan runtime dalam pohon sumber yang membacanya. Parser dan serializer memang menangani kunci ini; konsumen luar pohon tidak diaudit.
 
-## Perilaku terukur yang tidak diubah oleh bidang-bidang ini
+## Perilaku terukur yang tidak diubah oleh bidang-bidang ini <a id="measured-behaviour-these-fields-do-not-change"></a>
 
 Dengan delapan catatan pencocokan aktif dan tetangga calon/agent asing yang hadir:
 
@@ -33,7 +33,7 @@ Dengan delapan catatan pencocokan aktif dan tetangga calon/agent asing yang hadi
 
 Menonaktifkan self-improvement sama sekali tidak menghasilkan overlay, catatan calon dan agent asing tetap keluar, dan giliran tanpa konteks alat yang cocok tidak menghasilkan overlay. Batas pemilik konteks sebanyak enam adalah yang membatasi referensi.
 
-## Terkait
+## Terkait <a id="related"></a>
 
 - [`runtime-surfaces.md`](runtime-surfaces.md) untuk runtime yang didukung tempat permukaan pengaturan ini berada.
 - [`turn-budgets.md`](turn-budgets.md) untuk konteks dan anggaran giliran yang termasuk dalam batas efektif.

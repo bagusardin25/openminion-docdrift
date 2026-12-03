@@ -1,15 +1,21 @@
 # DocTwin
 
+[![CI](https://github.com/bagusardin25/openminion-docdrift/actions/workflows/ci.yml/badge.svg)](https://github.com/bagusardin25/openminion-docdrift/actions/workflows/ci.yml)
+[![OpenMinion PR #810](https://img.shields.io/badge/openminion%20PR%20%23810-merged%20%C2%B7%20v0.1.24-6f42c1)](https://github.com/openminion/openminion/pull/810)
+[![OpenMinion PR #869](https://img.shields.io/badge/openminion%20PR%20%23869-merged%20%C2%B7%20dev-6f42c1)](https://github.com/openminion/openminion/pull/869)
+[![Tests](https://img.shields.io/badge/offline%20tests-27%20passing-1b7a4c)](#try-it)
+
 Keep translated docs in sync with the English source, without breaking a single
 command, link or code block.
 
 DocTwin is a set of OpenMinion agents. When the English docs change, it
 re-translates only the sections that changed and checks each one twice: with
 deterministic gates (rule-based checks, no model involved) and with a reviewer
-subagent (a second agent that checks the meaning). A section that fails stays
-in English rather than ship a wrong translation. DocDrift, the checker this repo is named
-after, runs at the end of every sync and tests each command and import in the
-translation against the real SDK.
+subagent (a second agent that checks the meaning). A section that fails the
+gates stays in English rather than ship broken output, and one the reviewer
+rejects gets a repair attempt before being flagged `<!-- doctwin: needs review -->`.
+DocDrift, the checker this repo is named after, runs at the end of every sync
+and tests each command and import in the translation against the real SDK.
 
 Built on the OpenMinion 0.1 Python SDK for Cortensor Hackathon #5. While
 building it we found bugs in the SDK and fixed two of them:
@@ -34,10 +40,10 @@ numbers come from the sync reports in `translations/id/.doctwin/reports/` and
 
 | Sync | Sections sent to the model | Time, start to finish | Token cost |
 | --- | --- | --- | --- |
-| First translation, v0.1.18 | 47 of 47 | 20 min | about $0.55 |
-| Update to v0.1.23 | **14 of 54** (40 reused) | 12 min | about $0.31 |
-| One changed sentence (the demo run) | **1 of 54** | 32 s | under $0.01 |
-| The same change on Cortensor Portal, `oss-20b` | **1 of 54** | 7 min 15 s | free plan |
+| [First translation, v0.1.18](translations/id/.doctwin/reports/20261119-144226/report.md) | 47 of 47 | 20 min | about $0.55 |
+| [Update to v0.1.23](translations/id/.doctwin/reports/20261119-145805/report.md) | **14 of 54** (40 reused) | 12 min | about $0.31 |
+| [One changed sentence (the demo run)](demo/logs/sync-report.md) | **1 of 54** | 32 s | under $0.01 |
+| [The same change on Cortensor Portal, `oss-20b`](evidence/portal/doctwin-sync-oss-20b/report.md) | **1 of 54** | 7 min 15 s | free plan |
 
 In every sync, every code block came out byte-identical to the source and no
 command or import was broken. Two sections the model got wrong were refused
@@ -51,6 +57,18 @@ update to v0.1.23: the table keeps its shape, the values and the issue number
 are unchanged, and the code block is byte-identical.
 
 ![DocTwin preview: an English section and its Indonesian translation side by side](demo/preview.png)
+
+## Upstream contributions to OpenMinion
+
+While building DocTwin on the OpenMinion 0.1 SDK, we traced real SDK bugs into
+upstream source, submitted minimal reproductions, and landed **two merged fix
+PRs** (plus empirical measurements on a third issue):
+
+| Upstream | What broke | Status | Artifacts in this repo |
+| --- | --- | --- | --- |
+| [openminion#803](https://github.com/openminion/openminion/issues/803) → **[PR #810](https://github.com/openminion/openminion/pull/810)** | `AgentOutputValidationError` hid the real schema error behind `"Invalid JSON at line 1"` | **Merged & shipped in `0.1.24`** (verified on PyPI) | [patch](upstream/0001-agent-output-validation-error-cause.patch), [PR body](upstream/pr-803-body.md), [release check](upstream/verify_803_release.py) |
+| [openminion#804](https://github.com/openminion/openminion/issues/804) → **[PR #869](https://github.com/openminion/openminion/pull/869)** | New requests over 12,000 chars returned a generic canned reply marked `completed` | **Approved & merged into `dev`** (2026-11-27, next release) | [issue](upstream/issue-2-long-input-canned-reply.md), [proposal](upstream/issue-2-followup-proposal.md), [PR body](upstream/pr-804-part1-body.md) |
+| [openminion#853](https://github.com/openminion/openminion/issues/853) | `Agent(output_type=...)` never sends the JSON Schema to the model | **Measurement data added** (`0/4` vs `37/38` valid turns) | [comment](upstream/issue-853-data-comment.md) |
 
 ## Submission checklist
 
@@ -113,7 +131,9 @@ English docs (any git ref)
 A few things follow from this design:
 
 - **The model never sees code**, so it cannot break it. Each report also
-  verifies that code blocks are byte-identical to the source.
+  verifies that code blocks are byte-identical to the source, and translated
+  headings keep their source GitHub anchor IDs so same-file and cross-file
+  links continue to resolve.
 - **Only changed sections cost anything.** The ledger, `.doctwin/ledger.json`,
   stores a fingerprint of every section, so unchanged ones are reused without
   a model call.
@@ -275,7 +295,7 @@ because a Portal request takes minutes. Every run, with request IDs, is in
 ```
 src/doctwin/     sync, gates, ledger, glossary, agents, preview
 src/docdrift/    command, snippet and env-var checks, plus the triage agents
-tests/           20 tests, no model needed
+tests/           27 tests, no model needed
 translations/    the Indonesian docs DocTwin produced, with ledger and reports
 evidence/        logs and reports from the real runs
 upstream/        the issue texts, PR descriptions, patch and release check we sent to OpenMinion
