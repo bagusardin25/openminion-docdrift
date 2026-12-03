@@ -96,7 +96,7 @@ def _stats_dict(stats: Any) -> dict[str, Any]:
 
 
 # OpenMinion 0.1.23 answers a user message longer than 12,000 characters with this
-# canned text and run_state="completed" instead of raising (see WHAT_WE_LEARNED §7).
+# canned text and run_state="completed" instead of raising (see WHAT_WE_LEARNED.md, A3).
 CAPACITY_REFUSAL = "could not safely update the task conditions"
 MAX_REQUEST_CHARS = 11_500
 CAPACITY_ERROR = (
