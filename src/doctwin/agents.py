@@ -94,7 +94,7 @@ def add_glossary_term(source: str, target: str, reason: str) -> str:
 # --------------------------------------------------------------------------
 # Prompts
 # --------------------------------------------------------------------------
-LANG_NAMES = {"id": "Indonesian (Bahasa Indonesia)", "es": "Spanish", "pt": "Portuguese (Brazil)", "vi": "Vietnamese", "zh": "Simplified Chinese"}
+LANG_NAMES = {"id": "Indonesian (Bahasa Indonesia)", "es": "Spanish", "pt": "Portuguese (Brazil)", "vi": "Vietnamese"}
 
 TRANSLATOR = """You translate software documentation from English into {lang}.
 
@@ -116,7 +116,9 @@ replaced by placeholders such as ⟦CODE1⟧, ⟦IC2⟧, ⟦URL3⟧. Rules:
    about. If an important technical term has no glossary entry, translate it
    sensibly and add it to new_terms with a one-line reason.
 5. Write natural, clear, neutral technical {lang} for developers. Prefer short
-   sentences. Do not add explanations that are not in the source.
+   sentences, avoid word-for-word translations of technical idioms (such as
+   "bare command" or "transport read timeout"), and do not add explanations
+   that are not in the source.
 6. When a previous translation of a section is given, keep its wording where
    the source did not change, so readers see a stable text.
 

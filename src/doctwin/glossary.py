@@ -40,6 +40,22 @@ SEED: dict[str, dict[str, dict[str, str]]] = {
 }
 
 
+def _source_pattern(term: str) -> str:
+    """Match a glossary term, including regular English plurals for lowercase nouns."""
+
+    esc = re.escape(term)
+    if term.isalpha() and term.islower() and len(term) >= 3:
+        if term.endswith("y") and term[-2] not in "aeiou":
+            core = re.escape(term[:-1]) + r"(?:y|ies)"
+        elif term.endswith(("s", "x", "z", "ch", "sh")):
+            core = esc + r"(?:es)?"
+        else:
+            core = esc + r"s?"
+    else:
+        core = esc
+    return rf"(?<![\w-]){core}(?![\w-])"
+
+
 @dataclass
 class Glossary:
     path: Path
@@ -77,6 +93,6 @@ class Glossary:
         found = {}
         for term, entry in self.terms.items():
             flags = 0 if term[:1].isupper() else re.IGNORECASE
-            if re.search(rf"(?<![\w-]){re.escape(term)}(?![\w-])", prose, flags):
+            if re.search(_source_pattern(term), prose, flags):
                 found[term] = entry
         return found
